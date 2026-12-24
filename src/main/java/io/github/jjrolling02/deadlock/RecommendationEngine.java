@@ -1,3 +1,4 @@
+package io.github.jjrolling02.deadlock;
 import java.util.*;
 
 /* Using data about a specific character or team composition, a rating will be

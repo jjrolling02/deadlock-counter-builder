@@ -1,3 +1,4 @@
+package io.github.jjrolling02.deadlock;
 import java.util.*;
 
 /* Item class stores information needed to give proper reccomendation i.e

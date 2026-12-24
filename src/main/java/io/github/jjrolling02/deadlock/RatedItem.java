@@ -1,3 +1,4 @@
+package io.github.jjrolling02.deadlock;
 public class RatedItem {
     
     private Item item;

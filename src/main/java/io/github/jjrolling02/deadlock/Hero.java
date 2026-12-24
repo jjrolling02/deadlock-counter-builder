@@ -1,3 +1,4 @@
+package io.github.jjrolling02.deadlock;
 /* Hero object stores all necessary information of deadlock character  like name
 and their strengths */
 

@@ -1,3 +1,4 @@
+package io.github.jjrolling02.deadlock;
 import java.util.*;
 
 public class Main {
