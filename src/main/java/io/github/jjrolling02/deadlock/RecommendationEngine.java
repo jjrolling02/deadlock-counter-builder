@@ -1,5 +1,7 @@
 package io.github.jjrolling02.deadlock;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.Map;
 
 /* Using data about a specific character or team composition, a rating will be
 provided to the given item based on this engine's calculations */
@@ -8,7 +10,6 @@ public class RecommendationEngine {
     
     public static double calculateRating(Hero hero, Item item) {
 
-        
         double score = 0.0;
         //keep count of strengths countered to see if item is valid counter
         for (Map.Entry<Threat, Double> counteredStrength : item.getCounteredStrengths().entrySet()) {
