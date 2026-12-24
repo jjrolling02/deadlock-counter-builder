@@ -1,15 +1,15 @@
 /* Hero object stores all necessary information of deadlock character  like name
 and their strengths */
 
-import java.util.HashSet;
+import java.util.HashMap;
 
 public class Hero {
     
     private String name;
-    private HashSet<String> strengths;
+    private HashMap<Threat, Double> strengths;
 
     //constructor
-    public Hero( String name, HashSet<String> strengths) {
+    public Hero(String name, HashMap<Threat, Double> strengths) {
         this.name = name;
         this.strengths = strengths;
     }
@@ -19,8 +19,8 @@ public class Hero {
         return name;
     }
 
-    //returns heros strengths in array
-    public HashSet<String> getHeroStrengths() {
+    //returns heros strengths in hashmap
+    public HashMap<Threat, Double> getHeroStrengths() {
         return strengths;
     }
  

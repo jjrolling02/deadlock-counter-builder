@@ -8,10 +8,10 @@ public class Item {
     private String name;
     private int cost;
     private String category;
-    private HashSet<String> counteredStrengths;
+    private HashMap<Threat, Double> counteredStrengths;
 
     //constructor
-    public Item(String name, int cost, String category, HashSet<String> counteredStrengths) {
+    public Item(String name, int cost, String category, HashMap<Threat, Double> counteredStrengths) {
         this.name = name;
         this.cost = cost;
         this.category = category;
@@ -30,7 +30,7 @@ public class Item {
         return category;
     }
     
-    public HashSet<String> getCounteredStrengths() {
+    public HashMap<Threat, Double> getCounteredStrengths() {
         return counteredStrengths;
     }
 }

@@ -1,26 +1,31 @@
-import java.util.ArrayList;
-import java.util.Comparator;
+import java.util.*;
 
 /* Using data about a specific character or team composition, a rating will be
 provided to the given item based on this engine's calculations */
 
 public class RecommendationEngine {
     
-    public static int calculateRating(Hero hero, Item item){
+    public static double calculateRating(Hero hero, Item item) {
 
+        
+        double score = 0.0;
         //keep count of strengths countered to see if item is valid counter
-        int numCountered = 0;
-        for (String strength : item.getCounteredStrengths()) {
-            if (hero.getHeroStrengths().contains(strength))
-                numCountered++;
+        for (Map.Entry<Threat, Double> counteredStrength : item.getCounteredStrengths().entrySet()) {
+
+            Threat key = counteredStrength.getKey();
+
+            if (hero.getHeroStrengths().containsKey(key)) {
+                score += hero.getHeroStrengths().get(key) * item.getCounteredStrengths().get(key);
+            }
+                
         }
-        return numCountered;
+        return score;
     }
 
     //calculate total rating of item based on full team composition
-    public static int calculateTeamRating (Hero[] enemyTeam, Item item) {
-        int totalRating = 0;
-        for (Hero hero : enemyTeam){
+    public static double calculateTeamRating (Hero[] enemyTeam, Item item) {
+        double totalRating = 0.0;
+        for (Hero hero : enemyTeam) {
             totalRating += calculateRating(hero, item);
         }
         return totalRating;
@@ -31,13 +36,13 @@ public class RecommendationEngine {
     public static ArrayList<RatedItem> rankItems(Hero[] enemyTeam, ArrayList<Item> items) {
         ArrayList<RatedItem> rankedItems = new ArrayList<>();
 
-        for(Item item : items){
+        for(Item item : items) {
             RatedItem ratedItem = new RatedItem(item, calculateTeamRating(enemyTeam, item));
             rankedItems.add(ratedItem);
         }
 
         //sorting list and reversing for descending
-        rankedItems.sort(Comparator.comparingInt(RatedItem::getRating).reversed());
+        rankedItems.sort(Comparator.comparingDouble(RatedItem::getRating).reversed());
 
         return rankedItems;
     }

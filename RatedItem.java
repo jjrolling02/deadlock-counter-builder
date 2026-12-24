@@ -1,9 +1,9 @@
 public class RatedItem {
     
     private Item item;
-    private int rating;
+    private double rating;
 
-    public RatedItem (Item item, int rating) { 
+    public RatedItem (Item item, double rating) { 
         this.item = item;
         this.rating = rating;
     }
@@ -12,7 +12,7 @@ public class RatedItem {
         return item;
     }
 
-    public int getRating() {
+    public double getRating() {
         return rating;
     }
 }
