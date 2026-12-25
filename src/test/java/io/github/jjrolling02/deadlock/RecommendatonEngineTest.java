@@ -1,5 +1,6 @@
 package io.github.jjrolling02.deadlock;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -49,4 +50,43 @@ public class RecommendatonEngineTest {
         assertEquals(0.70, rating, 0.0001);
 
     }
+
+    
+        @Test
+        void testRankItems() {
+            Hero heroA = new Hero("heroA", new HashMap<>(Map.of(Threat.GUN_BURST, 1.0)));
+            Hero[] enemyTeam = new Hero[]{heroA};
+
+            ArrayList<Item> items = new ArrayList<>();
+
+            HashMap<Threat, Double> itemACounteredStrengths = new HashMap<>(Map.of(Threat.GUN_BURST, 0.3));
+            Item itemA = new Item("itemA", 3200, "Vitality", itemACounteredStrengths);
+            items.add(itemA);
+            HashMap<Threat, Double> itemBCounteredStrengths = new HashMap<>(Map.of(Threat.GUN_BURST, 0.9));
+            Item itemB = new Item("itemB", 3200, "Vitality", itemBCounteredStrengths);
+            items.add(itemB);
+            HashMap<Threat, Double> itemCCounteredStrengths = new HashMap<>(Map.of(Threat.GUN_BURST, 0.6));
+            Item itemC = new Item("itemC", 3200, "Vitality", itemCCounteredStrengths);
+            items.add(itemC);
+
+            ArrayList<RatedItem> rankedItems = RecommendationEngine.rankItems(enemyTeam, items);
+
+            assertEquals(3, rankedItems.size());
+            assertEquals(itemB, rankedItems.get(0).getItem());
+            assertEquals(itemC, rankedItems.get(1).getItem());
+            assertEquals(itemA, rankedItems.get(2).getItem());
+
+        }
+
+        @Test
+        void testEmptyTeam() {
+            Hero[] enemyTeam = new Hero[0];
+
+            HashMap<Threat, Double> itemACounteredStrengths = new HashMap<>(Map.of(Threat.GUN_BURST, 1.0));
+            Item itemA = new Item("itemA", 3200, "Vitality", itemACounteredStrengths);
+
+            double rating = RecommendationEngine.calculateTeamRating(enemyTeam, itemA);
+
+            assertEquals(0.0, rating, 0.0001);
+        }
 }
